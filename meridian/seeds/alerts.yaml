@@ -1,0 +1,87 @@
+- id: alert-001
+  severity: P1
+  service: api-gateway
+  title: "API Gateway 5xx error rate spike"
+  message: "5xx error rate exceeded 10% threshold — current: 23.4% over last 5 min (baseline: 0.3%)"
+  timestamp: "2024-11-15T02:47:33Z"
+  labels:
+    region: us-east-1
+    cluster: prod-k8s-01
+    team: platform
+  runbook: api_gateway
+
+- id: alert-002
+  severity: P2
+  service: postgres-primary
+  title: "Database connection pool exhaustion warning"
+  message: "Active connections at 94% of pool limit (940/1000). New connection latency p99=2.3s"
+  timestamp: "2024-11-15T02:49:11Z"
+  labels:
+    region: us-east-1
+    instance: db-prod-01
+    team: data
+  runbook: database
+
+- id: alert-003
+  severity: P2
+  service: auth-service
+  title: "Auth service elevated error rate"
+  message: "JWT validation errors up 800% in last 10 min. Possible certificate rotation issue."
+  timestamp: "2024-11-15T02:51:05Z"
+  labels:
+    region: us-east-1
+    team: security
+
+- id: alert-004
+  severity: P3
+  service: metrics-ingestion
+  title: "Metrics ingestion pipeline latency elevated"
+  message: "Ingestion p95 latency: 4.2s (SLO: 2.0s). Queue depth: 18,000 events."
+  timestamp: "2024-11-15T03:02:44Z"
+  labels:
+    region: us-east-1
+    team: platform
+
+- id: alert-005
+  severity: P1
+  service: api-gateway
+  title: "API Gateway memory pressure — OOM kills imminent"
+  message: "Rate-limiter sidecar containers using 92% of memory limit. 3 OOM kills in last 15 min."
+  timestamp: "2024-11-15T02:53:18Z"
+  labels:
+    region: us-east-1
+    cluster: prod-k8s-01
+    team: platform
+    version: v2.3.1
+  runbook: api_gateway
+
+- id: alert-006
+  severity: P3
+  service: billing-service
+  title: "Billing webhook delivery retry queue growing"
+  message: "Webhook retry queue depth: 2,340. Failed deliveries due to downstream timeout."
+  timestamp: "2024-11-16T09:15:22Z"
+  labels:
+    region: us-east-1
+    team: billing
+
+- id: alert-007
+  severity: P2
+  service: search-index
+  title: "Elasticsearch cluster yellow state"
+  message: "3 of 12 shards in unassigned state. Index lag behind primary: 45s."
+  timestamp: "2024-11-17T14:33:00Z"
+  labels:
+    region: us-west-2
+    cluster: search-prod-01
+    team: platform
+
+- id: alert-008
+  severity: P4
+  service: email-service
+  title: "Email delivery rate slightly below baseline"
+  message: "Delivery rate: 97.2% (baseline: 99.1%). Soft bounce rate up 0.8%."
+  timestamp: "2024-11-18T11:20:00Z"
+  labels:
+    region: us-east-1
+    team: growth

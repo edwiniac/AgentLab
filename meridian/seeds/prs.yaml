@@ -1,0 +1,95 @@
+- id: pr-1847
+  title: "perf: optimize connection pool reuse in rate-limiter sidecar"
+  author: "eng-marco"
+  base_branch: main
+  description: >
+    Reduces connection overhead by 30% under steady-state load by holding connections
+    open across requests instead of re-establishing per request. Tested at 4k req/s
+    in staging.
+  files_changed:
+    - sidecars/rate-limiter/pool.go
+    - sidecars/rate-limiter/pool_test.go
+    - sidecars/rate-limiter/config.yaml
+  diff_summary: |
+    pool.go: Added connection reuse by storing *http.Client in request context.
+    Line 142: conn.Close() call removed — now relying on pool reclaim.
+    Line 201: Added pool.Get(ctx) / pool.Put(conn) pair around handler.
+    WARNING: Request context passed to pool.Put() retains reference to full request object.
+  labels:
+    - performance
+    - sidecar
+
+- id: pr-1901
+  title: "fix: lower memory alert threshold to 80% for all gateway containers"
+  author: "eng-priya"
+  base_branch: main
+  description: "Post-mortem action item from inc-2024-001. Reduces OOM reaction time."
+  files_changed:
+    - infra/alerts/api-gateway.yaml
+    - infra/alerts/README.md
+  diff_summary: |
+    api-gateway.yaml:
+      memory_threshold: 90%  →  memory_threshold: 80%
+      alert_window: 5m       →  alert_window: 2m
+  labels:
+    - alerting
+    - postmortem
+
+- id: pr-1923
+  title: "chore: upgrade OpenSSL to 3.2.1 across all service containers"
+  author: "eng-devon"
+  base_branch: main
+  description: >
+    Addresses CVE-2024-5535 (threat-intel-003). All service Dockerfiles updated.
+    Tested in staging; no regressions in TLS handshake latency.
+  files_changed:
+    - services/api-gateway/Dockerfile
+    - services/auth-service/Dockerfile
+    - services/billing-service/Dockerfile
+    - services/search-index/Dockerfile
+    - services/metrics-ingestion/Dockerfile
+  diff_summary: |
+    All Dockerfiles: FROM ubuntu:22.04 base updated, openssl pinned to 3.2.1-1ubuntu1
+    No application code changes.
+  labels:
+    - security
+    - dependency-upgrade
+
+- id: pr-1955
+  title: "feat: add circuit breaker to auth-service JWT validation calls"
+  author: "eng-sofia"
+  base_branch: main
+  description: >
+    Implements a circuit breaker (half-open after 30s) on JWT validation to prevent
+    cascading failures if the token introspection endpoint is slow. Addresses failure
+    mode from inc-2024-001.
+  files_changed:
+    - services/auth-service/internal/jwt/validator.go
+    - services/auth-service/internal/jwt/circuit_breaker.go
+    - services/auth-service/internal/jwt/circuit_breaker_test.go
+    - services/auth-service/config/defaults.yaml
+  diff_summary: |
+    validator.go: Wraps ValidateToken() with CircuitBreaker.Call()
+    circuit_breaker.go: New file. Implements half-open state machine with 30s reset.
+    defaults.yaml: Added circuit_breaker.failure_threshold=5, reset_timeout=30s
+  labels:
+    - reliability
+    - auth
+
+- id: pr-1978
+  title: "infra: migrate search-index Elasticsearch allocation to new disk tier labels"
+  author: "eng-marco"
+  base_branch: main
+  description: >
+    Fixes the allocation filter misconfiguration that caused inc-2024-002. Updates
+    Terraform and the ES index template to use the new node.attr.disk_tier label
+    introduced in the November maintenance window.
+  files_changed:
+    - infra/terraform/elasticsearch/main.tf
+    - infra/elasticsearch/index-template.json
+  diff_summary: |
+    main.tf: node.attr.storage → node.attr.disk_tier in allocation filter
+    index-template.json: routing.allocation.require.storage → routing.allocation.require.disk_tier
+  labels:
+    - infrastructure
+    - postmortem

@@ -1,0 +1,86 @@
+- id: ticket-0421
+  title: "Metrics missing for 3 hours on November 15"
+  description: >
+    Our infrastructure team noticed that Meridian was not displaying any metrics between
+    02:47 and 03:22 UTC on November 15. All dashboards showed stale data. We rely on these
+    for capacity planning. Can you confirm this was due to the reported incident and advise
+    on SLA credits?
+  status: in_progress
+  severity: P2
+  requester: "TechCorp Infrastructure — eng@techcorp.example"
+  tags:
+    - data-gap
+    - sla
+    - incident-2024-001
+
+- id: ticket-0422
+  title: "Alert webhook not firing for P3 alerts"
+  description: >
+    We have configured webhooks for all P3 and above alerts. P1 and P2 alerts arrive
+    correctly, but P3 alerts stopped being delivered approximately 5 days ago. Verified
+    the webhook endpoint is healthy (returns 200). Config unchanged on our side.
+  status: open
+  severity: P3
+  requester: "Acme SRE — sre-team@acme.example"
+  tags:
+    - alerting
+    - webhook
+    - bug
+
+- id: ticket-0423
+  title: "Dashboard extremely slow to load — 30+ seconds"
+  description: >
+    The main overview dashboard takes 30-40 seconds to load since last Tuesday.
+    Previously it loaded in under 2 seconds. We have ~200 metrics panels. Other
+    customers on the same plan have confirmed similar slowness. Browser profiling
+    shows long API calls to /api/v2/query/batch.
+  status: open
+  severity: P2
+  requester: "FinanceHub Platform — infra@financehub.example"
+  tags:
+    - performance
+    - dashboard
+    - api
+
+- id: ticket-0424
+  title: "Agent keeps going offline after ~20 minutes"
+  description: >
+    The Meridian agent installed on our Kubernetes nodes disconnects from the ingestion
+    endpoint every 18-22 minutes. It reconnects automatically but we lose ~30 seconds
+    of metrics on each cycle. Agent version: 3.1.4. We have 40 nodes affected.
+  status: open
+  severity: P2
+  requester: "Stackwell DevOps — ops@stackwell.example"
+  tags:
+    - agent
+    - connectivity
+    - kubernetes
+
+- id: ticket-0425
+  title: "Request for historical data export — last 90 days"
+  description: >
+    We are migrating to a new observability platform and need a full export of all
+    metrics, alerts, and incidents from the last 90 days. Can you provide this in
+    Parquet or CSV format? Happy to use the API if there is a bulk export endpoint.
+  status: open
+  severity: P4
+  requester: "MegaRetail DevEx — platform@megaretail.example"
+  tags:
+    - data-export
+    - migration
+    - api
+
+- id: ticket-0426
+  title: "False positive P1 alerts for healthy services"
+  description: >
+    We are receiving P1 alerts for our payments-service reporting 5xx errors, but the
+    service is fully healthy — no actual errors in our own logs. We suspect the Meridian
+    agent is misclassifying HTTP 200 responses with error-shaped bodies. This is causing
+    alert fatigue for our on-call team.
+  status: open
+  severity: P1
+  requester: "PayStream Engineering — oncall@paystream.example"
+  tags:
+    - alerting
+    - false-positive
+    - urgent

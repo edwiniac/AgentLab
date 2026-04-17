@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agentlab"
+version = "0.1.0"
+description = "Relational Dynamics Lab — seven agent coordination topologies over a shared domain"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.40.0",
+    "openai>=1.50.0",
+    "google-generativeai>=0.8.0",
+    "groq>=0.11.0",
+    "aiosqlite>=0.20.0",
+    "pyyaml>=6.0",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "pytest-cov>=5.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["core", "meridian", "topologies"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["core/tests", "meridian/tests"]
+
+[tool.coverage.run]
+source = ["core", "meridian"]
+omit = ["*/tests/*"]
+
+[tool.coverage.report]
+fail_under = 80

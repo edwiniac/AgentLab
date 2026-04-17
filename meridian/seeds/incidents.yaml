@@ -1,0 +1,104 @@
+- id: inc-2024-001
+  title: "API Gateway Outage — November 15"
+  severity: P1
+  status: postmortem
+  started_at: "2024-11-15T02:47:00Z"
+  resolved_at: "2024-11-15T03:22:00Z"
+  affected_services:
+    - api-gateway
+    - auth-service
+  root_cause: >
+    Memory leak in v2.3.1 of the rate-limiter sidecar caused OOM kills under sustained
+    load (>8k req/s). Auth service errors were a downstream consequence — JWT validation
+    calls were timing out because API gateway pods were cycling. The leak was introduced
+    in commit a3f9d12 as part of the connection-pool optimization (PR #1847).
+  timeline:
+    - ts: "2024-11-15T02:47:33Z"
+      event: "Alert fired: API Gateway 5xx rate spike (alert-001)"
+    - ts: "2024-11-15T02:49:11Z"
+      event: "Alert fired: DB connection pool pressure (alert-002) — later determined to be downstream"
+    - ts: "2024-11-15T02:51:05Z"
+      event: "Alert fired: Auth service JWT validation errors (alert-003)"
+    - ts: "2024-11-15T02:53:18Z"
+      event: "Alert fired: API Gateway OOM kills (alert-005)"
+    - ts: "2024-11-15T02:55:00Z"
+      event: "Incident Commander paged. War room opened."
+    - ts: "2024-11-15T03:04:00Z"
+      event: "Root cause identified: rate-limiter sidecar v2.3.1 memory leak"
+    - ts: "2024-11-15T03:12:00Z"
+      event: "Rollback to v2.3.0 initiated across prod-k8s-01"
+    - ts: "2024-11-15T03:22:00Z"
+      event: "5xx rate returned to baseline. All services healthy. Incident resolved."
+  post_mortem: |
+    ## Summary
+    A memory leak in the rate-limiter sidecar (v2.3.1) caused cascading OOM kills in the
+    API gateway, which in turn broke JWT validation in the auth service. Total customer
+    impact: 35 minutes of degraded API access. Approximately 12% of requests failed
+    during peak impact window.
+
+    ## What went wrong
+    1. PR #1847 introduced a connection pool optimization that inadvertently held references
+       to request objects after responses were sent, preventing GC from reclaiming memory.
+    2. Load testing did not reproduce the leak because the test harness capped at 4k req/s;
+       the leak only manifests above 7.5k req/s (production peak load).
+    3. The memory alert threshold was set at 90% — by the time it fired, OOM kills had
+       already begun.
+
+    ## What went right
+    1. Rollback procedure was fast (<10 min) due to pinned version tags.
+    2. The on-call runbook correctly diagnosed OOM as the root cause.
+    3. Auth service errors were quickly attributed to gateway cycling, not a separate bug.
+
+    ## Action items
+    1. Lower memory alert threshold to 80% (owner: platform-sre, due: 2024-11-22)
+    2. Add high-load (>10k req/s) scenario to sidecar integration test suite (owner: platform-eng)
+    3. Require load test sign-off for any PR touching connection pool logic (owner: platform-lead)
+
+- id: inc-2024-002
+  title: "Search Index Degradation — November 17"
+  severity: P2
+  status: resolved
+  started_at: "2024-11-17T14:33:00Z"
+  resolved_at: "2024-11-17T16:10:00Z"
+  affected_services:
+    - search-index
+    - dashboard-api
+  root_cause: >
+    An automated Elasticsearch node replacement (routine maintenance) caused 3 shards to
+    remain unassigned for 97 minutes due to a misconfigured allocation filter that excluded
+    the new node's disk tier label.
+  timeline:
+    - ts: "2024-11-17T14:33:00Z"
+      event: "Alert: ES cluster yellow state (alert-007)"
+    - ts: "2024-11-17T14:41:00Z"
+      event: "On-call begins investigation"
+    - ts: "2024-11-17T15:15:00Z"
+      event: "Root cause identified: allocation filter misconfiguration"
+    - ts: "2024-11-17T15:22:00Z"
+      event: "Allocation filter updated, shard reassignment begins"
+    - ts: "2024-11-17T16:10:00Z"
+      event: "All shards assigned, cluster green, incident resolved"
+  post_mortem: null
+
+- id: inc-2024-003
+  title: "Billing Webhook Backlog — November 16"
+  severity: P3
+  status: resolved
+  started_at: "2024-11-16T09:15:00Z"
+  resolved_at: "2024-11-16T11:45:00Z"
+  affected_services:
+    - billing-service
+    - stripe-webhook-consumer
+  root_cause: >
+    A misconfigured timeout on the Stripe webhook consumer (60s instead of 10s) caused
+    worker threads to pile up waiting on slow responses, exhausting the thread pool.
+  timeline:
+    - ts: "2024-11-16T09:15:22Z"
+      event: "Alert: Billing webhook retry queue growing (alert-006)"
+    - ts: "2024-11-16T09:30:00Z"
+      event: "Thread pool exhaustion confirmed via JVM metrics"
+    - ts: "2024-11-16T10:00:00Z"
+      event: "Timeout corrected in config, consumer restarted"
+    - ts: "2024-11-16T11:45:00Z"
+      event: "Queue drained, no customer billing events lost"
+  post_mortem: null

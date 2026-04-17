@@ -1,0 +1,96 @@
+- id: threat-intel-001
+  type: cve
+  title: "CVE-2024-5535: OpenSSL 3.x buffer over-read in SSL_select_next_proto"
+  summary: >
+    A buffer over-read flaw in OpenSSL 3.x (versions 3.0.0 through 3.2.0) in the
+    SSL_select_next_proto function can be triggered via crafted ALPN extension data.
+    An attacker who can control TLS connection setup may be able to read up to 255
+    bytes beyond the end of a buffer. Severity: HIGH. CVSS 3.1: 7.5.
+  severity: P1
+  source: "NVD / OpenSSL Security Advisory 2024-06-27"
+  published_at: "2024-06-27T00:00:00Z"
+  affected_components:
+    - OpenSSL 3.0.x < 3.0.14
+    - OpenSSL 3.1.x < 3.1.6
+    - OpenSSL 3.2.x < 3.2.2
+  mitigations:
+    - "Upgrade to OpenSSL 3.0.14, 3.1.6, or 3.2.2"
+    - "If upgrade not immediately possible, restrict ALPN extension handling via WAF"
+
+- id: threat-intel-002
+  type: anomalous_traffic
+  title: "Sustained credential-stuffing campaign targeting Meridian login endpoints"
+  summary: >
+    Since November 10, automated credential-stuffing attacks targeting /api/v1/auth/login
+    have been observed from 47 distinct ASNs. Volume: ~12,000 requests/hour per ASN peak.
+    No successful compromises detected. Attack IPs rotate every 15-30 minutes (residential
+    proxy network). Accounts with MFA enabled are unaffected.
+  severity: P2
+  source: "Meridian WAF telemetry + Cloudflare threat feed"
+  published_at: "2024-11-10T06:00:00Z"
+  affected_components:
+    - api-gateway
+    - auth-service
+  mitigations:
+    - "Rate limit /api/v1/auth/login to 5 req/min per IP"
+    - "Enable CAPTCHA challenge for IPs with >3 failed attempts"
+    - "Enforce MFA for all accounts (currently optional)"
+
+- id: threat-intel-003
+  type: cve
+  title: "CVE-2024-6119: OpenSSL 3.x null pointer dereference in cert verification"
+  summary: >
+    A null pointer dereference in OpenSSL certificate chain verification (OCSP response
+    handling) can cause a crash in applications that verify TLS certificates. Requires
+    an attacker-controlled certificate to exploit. CVSS 3.1: 5.9 (MEDIUM).
+    Affects OpenSSL 3.0.x < 3.0.13 and 3.1.x < 3.1.5.
+  severity: P2
+  source: "NVD / OpenSSL Security Advisory 2024-09-03"
+  published_at: "2024-09-03T00:00:00Z"
+  affected_components:
+    - OpenSSL 3.0.x < 3.0.13
+    - OpenSSL 3.1.x < 3.1.5
+  mitigations:
+    - "Upgrade to OpenSSL 3.0.13 or 3.1.5"
+    - "Disable OCSP stapling if upgrade is delayed"
+
+- id: threat-intel-004
+  type: supply_chain
+  title: "Malicious PyPI package 'metrics-client-py' impersonating Meridian SDK"
+  summary: >
+    A typosquat package 'metrics-client-py' (not to be confused with the legitimate
+    'meridian-metrics-client') was published to PyPI on November 12. The package
+    installs a reverse shell payload on import. It has been downloaded ~240 times.
+    PyPI security has been notified; removal pending. Internal audit of engineering
+    machines recommended.
+  severity: P1
+  source: "PyPI security report #2024-1842 + Checkmarx supply chain intelligence"
+  published_at: "2024-11-13T09:30:00Z"
+  affected_components:
+    - PyPI ecosystem
+    - Engineering workstations (if affected developers installed the package)
+  mitigations:
+    - "Audit pip install history on all engineering machines for 'metrics-client-py'"
+    - "Rotate any secrets present on machines that installed the package"
+    - "Add package blocklist entry to internal PyPI mirror"
+    - "Pin all internal packages to verified hashes in requirements.txt"
+
+- id: threat-intel-005
+  type: phishing
+  title: "Spear-phishing campaign targeting Meridian engineering via fake GitHub notifications"
+  summary: >
+    Multiple Meridian engineers received convincing fake GitHub PR review request emails
+    linking to a credential-harvesting page styled to match GitHub's login page. At least
+    one engineer clicked but did not enter credentials (caught by password manager domain
+    mismatch). The campaign appears to be targeting SaaS companies in the observability
+    space simultaneously.
+  severity: P2
+  source: "Internal security report + VirusTotal IOC submission"
+  published_at: "2024-11-14T11:00:00Z"
+  affected_components:
+    - Engineering team (phishing targets)
+    - GitHub OAuth tokens (potential target)
+  mitigations:
+    - "Remind engineers to verify sender domain on GitHub notifications"
+    - "Enable FIDO2/hardware key requirement for GitHub SSO"
+    - "Rotate GitHub Personal Access Tokens for engineers who received the email"
