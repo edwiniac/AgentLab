@@ -14,3 +14,4 @@ results_*.db
 .coverage
 htmlcov/
 .mypy_cache/
+topology-*/
