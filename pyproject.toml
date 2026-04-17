@@ -15,6 +15,10 @@ dependencies = [
     "aiosqlite>=0.20.0",
     "pyyaml>=6.0",
     "rich>=13.0",
+    "python-dotenv>=1.0.0",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "sse-starlette>=2.1.0",
 ]
 
 [project.optional-dependencies]
@@ -25,7 +29,7 @@ dev = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["core", "meridian", "topologies"]
+packages = ["core", "meridian", "topologies", "flagship"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

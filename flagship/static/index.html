@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meridian — Agent Topology Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <div class="nav-logo">
+      <span class="nav-mark">◈</span>
+      <span class="nav-name">Meridian</span>
+    </div>
+    <div class="nav-links">
+      <button class="nav-link active" data-page="company" onclick="navigate('company')">
+        <span class="nl-num">01</span><span class="nl-text">The Company</span>
+      </button>
+      <span class="nav-dot">·</span>
+      <button class="nav-link" data-page="topologies" onclick="navigate('topologies')">
+        <span class="nl-num">02</span><span class="nl-text">The Topologies</span>
+      </button>
+      <span class="nav-dot">·</span>
+      <button class="nav-link" data-page="run" onclick="navigate('run')">
+        <span class="nl-num">03</span><span class="nl-text">The Run</span>
+      </button>
+    </div>
+    <div class="nav-end">
+      <span class="nav-tag">AGENT TOPOLOGY SHOWCASE</span>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════
+       PAGE 1 — THE COMPANY
+  ═══════════════════════════════════════════════════════ -->
+  <div class="page active" id="page-company">
+
+    <div class="ch-hero">
+      <div class="ch-grid"></div>
+      <div class="ch-hero-inner">
+        <div class="ch-eyebrow">
+          <span class="ch-red-dot"></span>
+          <span class="mono sm">INCIDENT POSTMORTEM · INC-2024-001 · NOV 15 2024</span>
+        </div>
+        <h1 class="ch-wordmark">Meridian</h1>
+        <p class="ch-tagline">Observability infrastructure for engineering teams that can't afford surprises.</p>
+        <blockquote class="ch-incident-quote">
+          On <strong>November 15, 2024 at 02:47 UTC</strong>, the API Gateway entered an
+          out-of-memory kill loop. Auth-service cascaded four minutes later.
+          Twelve percent of API traffic failed for thirty-five minutes.
+          This page is a reconstruction of what happened — and which agent coordination
+          pattern handled each phase.
+        </blockquote>
+        <div class="ch-stats">
+          <div class="ch-stat"><div class="ch-sval">12%</div><div class="ch-slbl">of API requests failed</div></div>
+          <div class="ch-srule"></div>
+          <div class="ch-stat"><div class="ch-sval">35 min</div><div class="ch-slbl">time to full recovery</div></div>
+          <div class="ch-srule"></div>
+          <div class="ch-stat"><div class="ch-sval">4</div><div class="ch-slbl">services impacted</div></div>
+          <div class="ch-srule"></div>
+          <div class="ch-stat"><div class="ch-sval">7</div><div class="ch-slbl">coordination topologies</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- What you're looking at -->
+    <div class="ch-about">
+      <div class="ch-about-inner">
+
+        <div class="ch-about-block ch-about-main">
+          <div class="ch-about-label">What this demo is</div>
+          <p>
+            This is a comparative study of <strong>multi-agent coordination topologies</strong> —
+            the structural patterns that govern how AI agents relate to each other.
+            The central thesis: <em>topology is not an implementation detail, it is the design
+            variable that determines what a system can achieve.</em>
+          </p>
+          <p>
+            Seven distinct patterns are implemented here. They are not interchangeable.
+            Hierarchy, Swarm, Adversarial, Blackboard, Market, Interrupt-driven, and
+            Master–Apprentice each have a different coordination contract, different failure modes,
+            and a different class of problem they are optimal for.
+          </p>
+          <p>
+            This page walks through a single incident — the Meridian API Gateway outage —
+            and shows each topology handling the phase it was architecturally designed for.
+            Navigate to <strong>The Topologies</strong> to study each pattern in depth.
+            Navigate to <strong>The Run</strong> to watch the AI agents execute live.
+          </p>
+        </div>
+
+        <div class="ch-about-aside">
+          <div class="ch-aside-card">
+            <div class="ch-about-label">The domain</div>
+            <p>
+              <strong>Meridian</strong> is a fictional mid-size SaaS observability platform.
+              Its infrastructure is synthetic but structurally realistic: CloudWatch-style alerts,
+              Kubernetes deployments, a microservices graph, runbooks, and post-mortems.
+            </p>
+            <p>
+              All seven topologies share this domain. This is intentional — it makes topology
+              the independent variable, not the problem.
+            </p>
+          </div>
+          <div class="ch-aside-card">
+            <div class="ch-about-label">What you're observing</div>
+            <p>
+              On Page 03, real language model calls execute in sequence. Each topology
+              runs its agent graph against Meridian's incident data. You see the raw
+              inter-agent messages, the output, the token count, and the cost — live, as
+              each step completes.
+            </p>
+            <p class="ch-about-dim">
+              Demo mode uses pre-scripted responses so you can explore the topology mechanics
+              without API keys. Switch to live mode with your own keys for real inference.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="ch-tl-section">
+      <div class="ch-tl-hdr">
+        <span class="eyebrow">What happened</span>
+        <div class="tl-legend">
+          <span class="tl-leg"><span class="leg-dot crit"></span>Critical</span>
+          <span class="tl-leg"><span class="leg-dot action"></span>Action</span>
+          <span class="tl-leg"><span class="leg-dot recovery"></span>Recovery</span>
+        </div>
+      </div>
+      <div class="ch-tl-feed" id="tl-feed"></div>
+    </div>
+
+    <div class="ch-cta-wrap">
+      <p class="ch-cta-lead">
+        Seven distinct agent coordination patterns handled this incident — each playing the role
+        it was architecturally designed for, in sequence.
+      </p>
+      <button class="btn-primary" onclick="navigate('topologies')">
+        Understand the topologies <span class="btn-arr">→</span>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       PAGE 2 — THE TOPOLOGIES
+  ═══════════════════════════════════════════════════════ -->
+  <div class="page hidden" id="page-topologies">
+
+    <div class="tp-hdr">
+      <h2 class="tp-title">Seven Topologies. One Incident.</h2>
+      <p class="tp-sub">
+        Each coordination pattern solves a different class of multi-agent problem.
+        They are not interchangeable. <em>Topology is the design variable.</em>
+      </p>
+    </div>
+
+    <div class="tp-explorer">
+      <div class="tp-selector" id="tp-selector"></div>
+      <div class="tp-detail" id="tp-detail"></div>
+    </div>
+
+    <div class="tp-cta-wrap">
+      <button class="btn-primary" onclick="navigate('run')">
+        Watch it run live <span class="btn-arr">→</span>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       PAGE 3 — THE RUN
+  ═══════════════════════════════════════════════════════ -->
+  <div class="page hidden" id="page-run">
+
+    <div class="run-hdr">
+      <div class="run-hdr-inner">
+        <div class="run-sel-group">
+          <label class="run-lbl">Incident</label>
+          <select id="incident-select" class="run-sel" onchange="onIncidentChange()"></select>
+        </div>
+        <button id="run-btn" class="run-go-btn" onclick="startRun()">
+          <span class="run-play">▶</span> Run Demo
+        </button>
+      </div>
+      <div id="inc-hint-bar" class="inc-hint-bar hidden">
+        <span class="ihb-sev" id="ihb-sev"></span>
+        <span class="ihb-title" id="ihb-title"></span>
+        <span class="ihb-status mono" id="ihb-status"></span>
+      </div>
+    </div>
+
+    <div id="incident-banner" class="incident-banner hidden">
+      <div class="ib-inner">
+        <span class="ib-sev" id="banner-severity"></span>
+        <span class="ib-title" id="banner-title"></span>
+        <span class="ib-id mono" id="banner-id"></span>
+        <span class="ib-seq">Routing through 7 topologies in sequence →</span>
+      </div>
+    </div>
+
+    <div class="run-body">
+      <div id="run-idle" class="run-idle">
+        <div class="idle-glyph">◈</div>
+        <div class="idle-title">Select an incident and press Run Demo</div>
+        <div class="idle-sub">
+          All seven agent topologies execute in sequence, streaming live via SSE.<br>
+          Demo mode is active — no API keys required.
+        </div>
+        <div class="idle-seq">
+          <span class="iseq-item">⚡ Interrupt</span><span class="iseq-arr">→</span>
+          <span class="iseq-item">🐜 Swarm</span><span class="iseq-arr">→</span>
+          <span class="iseq-item">⚖️ Adversarial</span><span class="iseq-arr">→</span>
+          <span class="iseq-item">🎓 Master–Apprentice</span><span class="iseq-arr">→</span>
+          <span class="iseq-item">🔬 Blackboard</span><span class="iseq-arr">→</span>
+          <span class="iseq-item">📰 Hierarchy</span><span class="iseq-arr">→</span>
+          <span class="iseq-item">🏪 Market</span>
+        </div>
+      </div>
+      <div id="topology-grid" class="topology-grid"></div>
+    </div>
+
+    <footer id="cost-bar" class="cost-bar hidden">
+      <div class="cost-inner">
+        <span class="ci">Run <span class="mono" id="run-id-display">—</span></span>
+        <span class="cdot">·</span>
+        <span class="ci">Cost <span class="mono" id="total-cost">$0.0000</span></span>
+        <span class="cdot">·</span>
+        <span class="ci">Tokens <span class="mono" id="total-tokens">0</span></span>
+        <span class="cdot">·</span>
+        <span class="ci">Time <span class="mono" id="total-time">0.0s</span></span>
+        <span class="cstatus" id="run-status"></span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
