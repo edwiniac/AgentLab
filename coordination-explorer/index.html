@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Agent Coordination Masterclass</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="shell">
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="nav-brand">
+      <span class="nav-mark">◈</span>
+      <span class="nav-name">Agent Coordination</span>
+      <span class="nav-edition">Masterclass</span>
+    </div>
+    <div class="nav-chips" id="nav-chips"></div>
+    <a href="../flagship/static/index.html" class="nav-back-link">← Meridian Demo</a>
+  </header>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- LEFT: topology list -->
+    <aside class="sidebar">
+      <div class="sidebar-heading">SEVEN PATTERNS</div>
+      <div class="sidebar-list" id="sidebar-list"></div>
+      <div class="sidebar-footer">
+        <div class="sf-tagline">One problem class. One optimal topology.</div>
+        <div class="sf-hint">← → to step · Space to play</div>
+      </div>
+    </aside>
+
+    <!-- CENTER: canvas -->
+    <section class="canvas-col">
+      <div class="canvas-topbar" id="canvas-topbar">
+        <div class="ctb-left">
+          <span class="ctb-icon" id="ctb-icon">⚡</span>
+          <span class="ctb-name" id="ctb-name">INTERRUPT-DRIVEN</span>
+          <span class="ctb-sep">—</span>
+          <span class="ctb-role" id="ctb-role">ER Triage</span>
+        </div>
+        <div class="ctb-tagline" id="ctb-tagline">Priority preemption. Urgency overrides in-progress work.</div>
+      </div>
+      <div class="canvas-wrap">
+        <svg id="net-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 380" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <filter id="glow-blue"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="glow-red"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="glow-soft"><feGaussianBlur stdDeviation="6" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <marker id="arr-default" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1.5L9 5L0 8.5z" fill="#2f2840"/>
+            </marker>
+            <marker id="arr-active" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1.5L9 5L0 8.5z" fill="var(--topo, #7c6df0)" id="arr-active-path"/>
+            </marker>
+            <marker id="arr-topo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1.5L9 5L0 8.5z" fill="var(--topo, #7c6df0)" id="arr-topo-path"/>
+            </marker>
+            <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1.5L9 5L0 8.5z" fill="#ef4444"/>
+            </marker>
+            <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1.5L9 5L0 8.5z" fill="#4ade80"/>
+            </marker>
+            <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1.5L9 5L0 8.5z" fill="#f59e0b"/>
+            </marker>
+            <marker id="arr-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1.5L9 5L0 8.5z" fill="#06b6d4"/>
+            </marker>
+          </defs>
+        </svg>
+      </div>
+    </section>
+
+    <!-- RIGHT: step info + masterclass -->
+    <aside class="info-panel" id="info-panel">
+
+      <div class="ip-step-block">
+        <div class="ip-counter" id="ip-counter">STEP 1 / 8</div>
+        <div class="ip-title" id="ip-title">—</div>
+
+        <div class="ip-section">
+          <div class="ip-section-label">WHAT'S HAPPENING</div>
+          <div class="ip-section-text" id="ip-what">—</div>
+        </div>
+
+        <div class="ip-section">
+          <div class="ip-section-label">WHY THIS TOPOLOGY</div>
+          <div class="ip-section-text" id="ip-why">—</div>
+        </div>
+
+        <div class="ip-rule hidden" id="ip-rule">
+          <div class="ip-rule-eyebrow">TOPOLOGY INVARIANT</div>
+          <div class="ip-rule-text" id="ip-rule-text">—</div>
+        </div>
+
+        <div class="ip-msg hidden" id="ip-msg">
+          <div class="ip-msg-label">MESSAGE</div>
+          <div class="ip-msg-text" id="ip-msg-text">—</div>
+        </div>
+      </div>
+
+      <div class="ip-divider">
+        <span class="ip-divider-label">ABOUT THIS TOPOLOGY</span>
+      </div>
+
+      <div class="ip-masterclass">
+        <div class="ip-mc-concept" id="ip-concept">—</div>
+
+        <div class="ip-mc-section">
+          <div class="ip-mc-label">DEPLOY WHEN</div>
+          <ul class="ip-mc-list" id="ip-when"></ul>
+        </div>
+
+        <div class="ip-mc-section">
+          <div class="ip-mc-label">APPLIES TO</div>
+          <div class="ip-mc-domains" id="ip-domains"></div>
+        </div>
+
+        <div class="ip-mc-section">
+          <div class="ip-mc-label">FAILURE MODES</div>
+          <ul class="ip-mc-failures" id="ip-failures"></ul>
+        </div>
+      </div>
+
+      <div class="ip-hint">
+        <kbd>←</kbd><kbd>→</kbd> step &nbsp;·&nbsp; <kbd>Space</kbd> play
+      </div>
+
+    </aside>
+
+  </div>
+
+  <!-- PLAYBACK -->
+  <footer class="playback">
+    <div class="pb-inner">
+      <div class="pb-btns">
+        <button class="pb-btn" onclick="firstStep()" title="First">⏮</button>
+        <button class="pb-btn" onclick="prevStep()" title="Prev">◀</button>
+        <button class="pb-btn pb-play" id="pb-play-btn" onclick="togglePlay()">▶</button>
+        <button class="pb-btn" onclick="nextStep()" title="Next">▶</button>
+        <button class="pb-btn" onclick="lastStep()" title="Last">⏭</button>
+      </div>
+      <div class="pb-track-wrap">
+        <div class="pb-track" id="pb-track" onclick="seekClick(event)">
+          <div class="pb-fill" id="pb-fill"></div>
+          <div class="pb-pips" id="pb-pips"></div>
+        </div>
+      </div>
+      <div class="pb-label" id="pb-label">1 / 8</div>
+    </div>
+  </footer>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
